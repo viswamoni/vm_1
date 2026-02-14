@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Viswamoni❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Sacramento&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        /* --- CSS STYLES --- */
+        :root {
+            --primary: #ff4d6d;
+            --secondary: #ffe5ec;
+            --bg: #fff0f3;
+            --text: #590d22;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Nunito', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            padding-bottom: 50px;
+        }
+
+        /* --- LOCK SCREEN (THE VAULT) --- */
+        #lock-screen {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100vh;
+            background: #fff;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: transform 0.8s ease-in-out;
+        }
+
+        .lock-icon { font-size: 3rem; margin-bottom: 10px; color: var(--primary); }
+        .lock-title { font-family: 'Sacramento', cursive; font-size: 2.5rem; margin: 0; }
+        .lock-sub { font-size: 0.9rem; letter-spacing: 2px; margin-bottom: 30px; opacity: 0.7; }
+
+        .pin-display {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .pin-dot {
+            width: 15px; height: 15px;
+            background: #ddd;
+            border-radius: 50%;
+            transition: 0.2s;
+        }
+        .pin-dot.filled { background: var(--primary); transform: scale(1.2); }
+        .pin-dot.error { background: red; animation: shake 0.3s; }
+
+        .keypad {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .key {
+            width: 60px; height: 60px;
+            border-radius: 50%;
+            background: #f8f9fa;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .key:active { background: #e9ecef; }
+
+        /* --- MAIN CONTENT --- */
+        #main-content { display: none; opacity: 0; animation: fadeIn 1s forwards; }
+
+        section {
+            padding: 30px 20px;
+            max-width: 500px;
+            margin: 0 auto;
+            text-align: center;
+            border-bottom: 2px dashed #ffccd5;
+        }
+
+        h2 {
+            font-family: 'Sacramento', cursive;
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        /* Music Player */
+        .music-player {
+            background: white;
+            border-radius: 50px;
+            padding: 10px 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin: 20px 0;
+            cursor: pointer;
+        }
+        .play-btn { width: 30px; height: 30px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; }
+
+        /* Letter */
+        .letter-box {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            text-align: left;
+            height: 200px;
+            overflow-y: auto;
+            border: 1px solid #eee;
+        }
+
+        /* Photo Grid */
+        .gallery {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .polaroid {
+            background: white;
+            padding: 5px 5px 25px 5px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transform: rotate(-2deg);
+        }
+        .polaroid:nth-child(even) { transform: rotate(2deg); }
+        .polaroid img { width: 100%; border-radius: 3px; }
+
+        /* Why I Love You */
+        .reveal-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+        .love-reason { display: none; margin-top: 15px; font-weight: bold; }
+
+        /* Open When Cards */
+        .card-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        .envelope {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid var(--secondary);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .envelope:hover { background: var(--secondary); }
+
+        /* Love Booth */
+        .booth-container {
+            background: #fff;
+            padding: 15px;
+            border-radius: 10px;
+        }
+        .booth-frame {
+            width: 100%;
+            height: 250px;
+            border: 3px solid var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f8f9fa;
+            margin-bottom: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+        .sticker { position: absolute; bottom: 10px; right: 10px; width: 60px; }
+
+        /* Interactive Bear */
+        .bear-box img { width: 150px; }
+        .btn-group { margin-top: 20px; display: flex; justify-content: center; gap: 20px; }
+        .btn { padding: 10px 25px; border: none; border-radius: 20px; font-weight: bold; cursor: pointer; }
+        .yes { background: var(--primary); color: white; }
+        .no { background: #e9ecef; }
+
+        /* Final Surprise */
+        .gift-box { font-size: 80px; cursor: pointer; animation: bounce 2s infinite; }
+        
+        /* Modals */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+        }
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 80%;
+            text-align: center;
+            animation: popup 0.3s;
+        }
+
+        @keyframes shake { 0%, 100% {transform: translateX(0);} 25% {transform: translateX(-5px);} 75% {transform: translateX(5px);} }
+        @keyframes fadeIn { to { opacity: 1; } }
+        @keyframes bounce { 0%, 100% {transform: translateY(0);} 50% {transform: translateY(-10px);} }
+        @keyframes popup { from {transform: scale(0.8); opacity: 0;} to {transform: scale(1); opacity: 1;} }
+    </style>
+</head>
+<body>
+
+    <div id="lock-screen">
+        <div class="lock-icon">🔒</div>
+        <h1 class="lock-title">My Dear  Moni ❤️ </h1>
+        <p class="lock-sub">ENTER SECRET DATE (your DDMM)</p>
+        
+        <div class="pin-display">
+            <div class="pin-dot"></div>
+            <div class="pin-dot"></div>
+            <div class="pin-dot"></div>
+            <div class="pin-dot"></div>
+        </div>
+
+        <div class="keypad">
+            <div class="key" onclick="press(1)">1</div>
+            <div class="key" onclick="press(2)">2</div>
+            <div class="key" onclick="press(3)">3</div>
+            <div class="key" onclick="press(4)">4</div>
+            <div class="key" onclick="press(5)">5</div>
+            <div class="key" onclick="press(6)">6</div>
+            <div class="key" onclick="press(7)">7</div>
+            <div class="key" onclick="press(8)">8</div>
+            <div class="key" onclick="press(9)">9</div>
+            <div></div>
+            <div class="key" onclick="press(0)">0</div>
+            <div class="key" onclick="backspace()">⌫</div>
+        </div>
+    </div>
+
+    <div id="main-content">
+        
+        <div style="text-align: center;">
+            <div class="music-player" onclick="toggleMusic()">
+                <div class="play-btn">▶</div>
+                <div style="text-align: left; font-size: 0.8rem;">
+                    <strong>Love Song.mp3</strong><br>
+                    <span>Click to play</span>
+                </div>
+            </div>
+        </div>
+
+        <section>
+            <h2>A Letter From My Heart Moni 💌</h2>
+            <div class="letter-box">
+                <p><strong>My Dear Moni,</strong></p>
+                <p>I don't know where to start, because words aren't enough to describe how much you mean to me.</p>
+                <p>From the moment we met, my life became brighter. Your smile is my favorite view, and your laugh is my favorite sound.</p>
+                <p>Thank you for being my rock, my Moni. I promise to cherish every moment with you.</p>
+                <p>Forever yours,<br>viswa ❤️</p>
+            </div>
+        </section>
+
+        <section>
+            <h2>Captured Moments 📸</h2>
+            <p style="font-size: 0.9rem; color: #777;">Every picture tells a story of us.</p>
+            <div class="gallery">
+                <div class="polaroid">
+                    <img src="eyes.jpg" alt="Us">
+                    <div style="font-size: 0.8rem; margin-top:5px;">Your Eyes ❤️</div>
+                </div>
+                <div class="polaroid">
+                    <img src="first.jpg" alt="Us">
+                    <div style="font-size: 0.8rem; margin-top:5px;">your first pic 🤪</div>
+                </div>
+                <div class="polaroid">
+                    <img src="smail.jpg" alt="Us">
+                    <div style="font-size: 0.8rem; margin-top:5px;">your smile 😊</div>
+                </div>
+                <div class="polaroid">
+                    <img src="love.jpg" alt="Us">
+                    <div style="font-size: 0.8rem; margin-top:5px;"> ❤️Love❤️ </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Why I Love You ❤️</h2>
+            <p>Click below to find out...</p>
+            <button class="reveal-btn" onclick="document.getElementById('reasons').style.display='block'">Click to Feel Loved</button>
+            <div id="reasons" class="love-reason">
+                <p>1. You make me laugh even when I'm mad.</p>
+                <p>2. Your hugs feel like home.</p>
+                <p>3. You support my dreams.</p>
+                <p>4. love you Moni because... you are YOU.</p>
+            </div>
+        </section>
+
+        <section>
+            <h1>My Dear Moni <a href="val.html"> open this</a> </h1>
+        </section>
+
+    
+
+        <section>
+            <h2>Will you be my Valentine? 🌹</h2>
+            <div class="bear-box">
+                <img id="bear" src="vvb.avif">
+            </div>
+            <div class="btn-group">
+                <button class="btn yes" onclick="yesClick()">YES! ❤️</button>
+                <button class="btn no" id="noBtn" onclick="noClick()">No 💔</button>
+            </div>
+        </section>
+
+        <section id="surprise" style="display:none;">
+            <h2>One Last Surprise 🎁</h2>
+            <p>Click the box to open!</p>
+            <div class="gift-box" onclick="openGift()">🎁</div>
+            <div id="gift-content" style="display:none; margin-top:20px;">
+                <img src="1.gif" style="width:150px;">
+                <h3>I KNEW YOU'D SAY YES! 🎉</h3>
+                <p>I Love You Forever! ❤️ I miss you so much</p>
+            </div>
+        </section>
+
+        <br><br><br>
+    </div>
+
+    <div id="modal" class="modal" onclick="this.style.display='none'">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <h3 id="modal-title">Title</h3>
+            <p id="modal-text">Message</p>
+            <button onclick="document.getElementById('modal').style.display='none'" style="margin-top:10px; padding:5px 15px; border:none; background:#eee; border-radius:5px;">Close</button>
+        </div>
+    </div>
+
+    <audio id="bg-music" loop>
+        <source src="Yedemaina.mp3" type="audio/mp3">
+    </audio>
+
+    <script>
+        /* --- JAVASCRIPT --- */
+        
+        // 1. PIN LOCK LOGIC
+        let pin = "";
+        const correctPin = "1905"; // CHANGE THIS DATE!
+        
+        function press(num) {
+            if(pin.length < 4) {
+                pin += num;
+                updateDots();
+                if(pin.length === 4) checkPin();
+            }
+        }
+        
+        function backspace() {
+            pin = pin.slice(0, -1);
+            updateDots();
+        }
+
+        function updateDots() {
+            const dots = document.querySelectorAll('.pin-dot');
+            dots.forEach((dot, index) => {
+                if (index < pin.length) dot.classList.add('filled');
+                else dot.classList.remove('filled');
+            });
+        }
+
+        function checkPin() {
+            if(pin === correctPin) {
+                setTimeout(() => {
+                    document.getElementById('lock-screen').style.transform = 'translateY(-100%)';
+                    document.getElementById('main-content').style.display = 'block';
+                }, 300);
+            } else {
+                const dots = document.querySelectorAll('.pin-dot');
+                dots.forEach(dot => dot.classList.add('error'));
+                setTimeout(() => {
+                    dots.forEach(dot => dot.classList.remove('error', 'filled'));
+                    pin = "";
+                }, 500);
+            }
+        }
+
+        // 2. MUSIC PLAYER
+        function toggleMusic() {
+            const audio = document.getElementById('bg-music');
+            const btn = document.querySelector('.play-btn');
+            if(audio.paused) {
+                audio.play();
+                btn.innerHTML = "||";
+            } else {
+                audio.pause();
+                btn.innerHTML = "▶";
+            }
+        }
+
+        // 3. OPEN WHEN MODAL
+        function openModal(title, text) {
+            document.getElementById('modal-title').innerText = title;
+            document.getElementById('modal-text').innerText = text;
+            document.getElementById('modal').style.display = 'flex';
+        }
+
+        // 4. LOVE BOOTH UPLOAD
+        function uploadPhoto(event) {
+            const file = event.target.files[0];
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const frame = document.getElementById('photo-frame');
+                frame.style.backgroundImage = `url(${e.target.result})`;
+                frame.style.backgroundSize = 'cover';
+                frame.style.backgroundPosition = 'center';
+                frame.querySelector('span').style.display = 'none';
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // 5. BEAR INTERACTION
+        const bear = document.getElementById('bear');
+        let noCount = 0;
+        
+        function noClick() {
+            noCount++;
+            const noBtn = document.getElementById('noBtn');
+            
+            if(noCount === 1) {
+                bear.src = "22.gif"; // Angry/Shocked
+                noBtn.innerText = "Really? 😢";
+            } else if(noCount === 2) {
+                bear.src = "teddy-bear1.gif"; // Crying
+                noBtn.innerText = "Pls don't... 😭";
+            } else {
+                noBtn.style.display = 'none'; // Button disappears
+            }
+        }
+
+        function yesClick() {
+            bear.src = "love1.gif"; // Happy/Dance
+            document.querySelector('.btn-group').innerHTML = "<h3>YAY! I Love You Moni ❤️</h3>";
+            
+            // Show Final Surprise
+            document.getElementById('surprise').style.display = 'block';
+            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+        }
+
+        // 6. GIFT BOX
+        function openGift() {
+            document.querySelector('.gift-box').style.display = 'none';
+            document.getElementById('gift-content').style.display = 'block';
+            
+            // Confetti
+            document.body.style.backgroundColor = "#ffe5ec";
+        }
+
+    </script>
+</body>
+</html>

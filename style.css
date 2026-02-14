@@ -1,0 +1,218 @@
+
+        :root {
+            --primary-pink: #ffb7c5;
+            --deep-red: #d6336c;
+            --text-dark: #4a4a4a;
+            --bg-color: #fff0f3;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* --- HEADER SECTION --- */
+        header {
+            text-align: center;
+            margin-top: 40px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: #333;
+            margin: 0;
+        }
+
+        .subtitle {
+            color: #777;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            margin-top: -10px;
+        }
+
+        .icon-envelope {
+            font-size: 1.5rem;
+            color: #555;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        /* --- CARD GRID --- */
+        .card-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            max-width: 600px;
+            width: 90%;
+            margin-bottom: 40px;
+        }
+
+        /* --- ENVELOPE CARD STYLE --- */
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            /* Creating the dashed border look */
+            border: 2px dashed #99c2ff; /* Light blue dashed default */
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            height: 140px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        /* Alternating border colors to match image */
+        .card:nth-child(2), .card:nth-child(3) {
+            border-color: #ff99aa; /* Pink dashed */
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        /* Card Content Details */
+        .card-to {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            font-size: 0.7rem;
+            color: #888;
+            font-weight: 300;
+        }
+
+        .card-stamp {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 30px;
+            height: 35px;
+            border: 1px dotted #ccc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--deep-red);
+            font-size: 1.2rem;
+            border-radius: 4px;
+        }
+
+        .card-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            color: #333;
+            margin: 10px 0;
+        }
+
+        .open-btn {
+            background: transparent;
+            border: 1px solid #333;
+            border-radius: 4px;
+            padding: 4px 12px;
+            font-size: 0.6rem;
+            letter-spacing: 1px;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: #333;
+        }
+
+        /* --- FOOTER / LOVE BOOTH --- */
+        .footer-section {
+            width: 100%;
+            text-align: center;
+            margin-top: auto;
+            padding-bottom: 40px;
+            position: relative;
+        }
+
+        .love-booth-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.2rem;
+            color: var(--deep-red);
+            margin: 0;
+        }
+
+        .love-booth-sub {
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        /* Music Player Widget (Visual Only) */
+        .music-player {
+            position: absolute;
+            left: 20px;
+            bottom: 30px;
+            background: rgba(255,255,255,0.8);
+            padding: 8px 15px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.7rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            backdrop-filter: blur(5px);
+        }
+        
+        .play-btn {
+            width: 20px; height: 20px;
+            background: #333;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-size: 10px;
+        }
+
+        /* --- POPUP MESSAGE BOX --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            width: 80%;
+            max-width: 400px;
+            border-radius: 15px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #aaa;
+        }
+
+        @media (max-width: 400px) {
+            .card-grid { grid-template-columns: 1fr; }
+            .music-player { display: none; } /* Hide music player on very small screens */
+        }
